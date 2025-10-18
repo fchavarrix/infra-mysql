@@ -1,0 +1,5 @@
+mysql8/data/
+.env
+.DS_Store
+.vscode/
+.idea/

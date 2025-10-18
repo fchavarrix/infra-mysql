@@ -1,0 +1,17 @@
+services:
+  mysql8_reporting:
+    extends:
+      file: ../../docker-compose.yml
+      service: mysql8
+    container_name: mysql8-reporting
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - ./data:/var/lib/mysql
+      - ../../mysql8/conf.d:/etc/mysql/conf.d
+      - ../../mysql8/initdb:/docker-entrypoint-initdb.d
